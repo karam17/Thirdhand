@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second-Hand Selling App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    main {
+      max-width: 600px;
+      margin: auto;
+      padding: 1rem;
+    }
+    form {
+      background: white;
+      padding: 1rem;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .item {
+      background: white;
+      padding: 1rem;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .item img {
+      max-width: 100%;
+      border-radius: 5px;
+    }
+    .item h3 {
+      margin: 0.5rem 0;
+    }
+    .price {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Second-Hand Market</h1>
+  </header>
+  <main>
+    <form id="sellForm">
+      <input type="text" id="name" placeholder="Item name" required />
+      <textarea id="description" placeholder="Description" required></textarea>
+      <input type="number" id="price" placeholder="Price" required />
+      <input type="url" id="image" placeholder="Image URL" required />
+      <button type="submit">Add Item</button>
+    </form>
+
+    <div id="itemsList"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById('sellForm');
+    const itemsList = document.getElementById('itemsList');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const description = document.getElementById('description').value;
+      const price = document.getElementById('price').value;
+      const image = document.getElementById('image').value;
+
+      const itemCard = document.createElement('div');
+      itemCard.classList.add('item');
+      itemCard.innerHTML = `
+        <img src="${image}" alt="${name}">
+        <h3>${name}</h3>
+        <p>${description}</p>
+        <p class="price">${price}kr</p>
+      `;
+
+      itemsList.appendChild(itemCard);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
